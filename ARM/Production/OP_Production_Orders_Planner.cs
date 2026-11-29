@@ -456,7 +456,10 @@ namespace ARM.Production
 
                 dp.APMS_Exec_SP_Get_Data("OP_Set_activeMix_sts_by_MixID", cmd);
             }
-            catch (Exception) { throw; }
+            catch (Exception) 
+            { 
+                throw; 
+            }
         }
 
         void set_allow_suspend_OP_mix(int mix_id, int status)    // Seteando Status allow_suspend MIX de OP ..
@@ -513,7 +516,7 @@ namespace ARM.Production
                 cmd.Parameters["@mix_id"].Value = idMix;
                 #endregion
 
-                DataTable dtTEMP= dp.APMS_Exec_SP_Get_Data("OP_Get_Mix_Status_by_MixID", cmd);
+                DataTable dtTEMP = dp.APMS_Exec_SP_Get_Data("OP_Get_Mix_Status_by_MixID", cmd);
                 return Convert.ToInt32(dtTEMP.Rows[0]["status"]); 
             }
             catch (Exception ex)
@@ -770,15 +773,6 @@ namespace ARM.Production
 
                 set_active_mix_OP_mix(idMix, 70);    // active_mix= 1
 
-
-                //Escribir el lote a los bines para el guardado PLC.
-
-                OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
-                if (MainMix.RecuperarRegistro(idMix))
-                {
-                    EscribirLotePT(MainMix.fp_lot_number);
-                }
-
                 registrarEvento("[Activando] Enviado a producir correctamente.");
                 //btn_Actualizar.PerformClick();
                 IdMPSinStock = 0;
@@ -787,6 +781,13 @@ namespace ARM.Production
                 cargar_grd_ordenes_estructuras();
                 cargar_grd_comentarios();
                 cargar_grd_eventos();
+
+                //Escribir el lote a los bines para el guardado PLC.
+                OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
+                if (MainMix.RecuperarRegistro(idMix))
+                {
+                    EscribirLotePT(MainMix.fp_lot_number);
+                }
             }
             else
             {
@@ -913,6 +914,7 @@ namespace ARM.Production
             if (!PermiteSuspender(idMix))                mensaje = "El mezclado no permite suspender. El mezclado aun esta activo!!\n"+
                                                                     "El valor de idle es: " + sIdle + "\n" +
                                                                     "El valor de status es: " + sStatus;
+
             if (getStatus_OP_mix(idMix) != 70)           mensaje = "El estado del mezclado no permite suspender.";
             //if (!ValidarMezcladoPermiteSuspender(idMix)) mensaje = "El estado del mezclado no permite suspender.";
 
