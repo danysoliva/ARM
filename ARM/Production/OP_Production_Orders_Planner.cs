@@ -18,6 +18,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -42,8 +43,10 @@ namespace ARM.Production
         //Comentario
         Plc plc319;
         static CpuType plc319_CPUType = CpuType.S71500;
-        static string plc319_IPAddress = "192.168.12.2";//para publicar
-        //static string plc319_IPAddress = "192.168.10.2";//para pruebas
+        //static string plc319_IPAddress = "192.168.12.2";//para publicar
+        static string plc319_IPAddress;// = "192.168.10.2";//para pruebas
+
+
         static Int16 plc319_Rack = 0;
         static Int16 plc319_Slot = 1;
 
@@ -79,9 +82,24 @@ namespace ARM.Production
             LookAndFeel.SetSkinStyle(SkinSvgPalette.WXI.Darkness);
             grd_Orders.LookAndFeel.ParentLookAndFeel = LookAndFeel;
             grd_Structure.LookAndFeel.ParentLookAndFeel = LookAndFeel;
+            //"192.168.12.2";//para publicar
+            //"192.168.10.2";//para pruebas
+            string HostName = Dns.GetHostName();
 
+            if (HostName == "7L12TV3" /*Danys Oliva*/ ||
+                HostName == "D3JBB94" /*Eduardo Lopez*/||
+                HostName == "6G1SST3" /*Ruben Garcia */ ||
+                HostName == "CY7T2H4" /*PC Soporte La 50*/||
+                HostName == "EUCEDA-PC"/*Roger Euceda*/)
+            {
+                plc319_IPAddress = "192.168.10.2";
+            }
+            else
+            {
+                plc319_IPAddress = "192.168.12.2";
+            }
 
-            plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+                plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
 
             if (!plc319.IsConnected)
                 plc319.Open();
@@ -259,7 +277,10 @@ namespace ARM.Production
                             plc319.Open();
 
                     bool idle1;// = (bool)plc319.Read("db414.dbx1.0");
-                    idle1 = Convert.ToBoolean(plc319.Read("db414.dbx1.0"));
+                    //idle1 = Convert.ToBoolean(plc319.Read("db414.dbx1.0"));
+                    object raw = plc319.Read("DB414.DBX1.0");
+                    idle1 = Convert.ToBoolean(raw);
+
                     sIdle = Convert.ToInt32(idle1).ToString();
                     sStatus = status;
 
@@ -766,28 +787,83 @@ namespace ARM.Production
 
                 #region Wait Window...
                 SplashScreenManager.ShowForm(typeof(WaitForm1));
-                Thread.Sleep(300);
+                Thread.Sleep(100);
                 SplashScreenManager.CloseForm();
                 #endregion
 
 
                 set_active_mix_OP_mix(idMix, 70);    // active_mix= 1
 
+
+                //Escribir los set point
+                OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
+                //Escribir el lote a los bines para el guardado PLC.
+                if (MainMix.RecuperarRegistro(idMix))
+                {
+                    EscribirLotePT(MainMix.fp_lot_number);
+
+                    //Escribir el encabezado
+                    OrderMainMixCargada OrderH = new OrderMainMixCargada();
+                    if (OrderH.RecuperarRegistro(idMix))
+                    {
+                        if(EscribirHeaderEnPlc(idMix, MainMix.mix_num))
+                        {
+                            //Escribir las lineas
+                            switch (MainMix.mix_num)
+                            {
+                                case 1:
+                                    //Lineas en los bines del mix 1
+                                    EnviarOrdenAlPlc(MainMix.order_id, 1);
+                                    break;
+                                case 2:
+                                    //Lineas en los bines del mix 2
+                                    EnviarOrdenAlPlc(MainMix.order_id, 2);
+                                    break;
+                                default:
+
+                                    break;
+                            }
+
+                            if (plc319 != null)
+                            {
+                                if (plc319.IsConnected)
+                                {
+                                    if (MainMix.mix_num == 1)
+                                    {
+                                        //Muestra la leyenda mix activo 1
+                                        plc319.Write("DB557.DBX0.0", true);
+
+                                        //receta cargada mix 1 DB438.DBX169.0
+                                        plc319.Write("DB438.DBX169.0", true);
+                                    }
+                                    if (MainMix.mix_num == 2)
+                                    {
+                                        //Muestra la leyenda mix activo 2
+                                        plc319.Write("DB557.DBX0.1", true);
+
+                                        //receta cargada mix 2 DB438.DBX169.1
+                                        plc319.Write("DB438.DBX169.1", true);
+                                    }
+                                }
+                            }
+                            
+                        }
+                    }
+                }
+
+                
+
                 registrarEvento("[Activando] Enviado a producir correctamente.");
                 //btn_Actualizar.PerformClick();
                 IdMPSinStock = 0;
+
 
                 cargar_grd_ordenes();
                 cargar_grd_ordenes_estructuras();
                 cargar_grd_comentarios();
                 cargar_grd_eventos();
 
-                //Escribir el lote a los bines para el guardado PLC.
-                OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
-                if (MainMix.RecuperarRegistro(idMix))
-                {
-                    EscribirLotePT(MainMix.fp_lot_number);
-                }
+                
             }
             else
             {
@@ -802,6 +878,201 @@ namespace ARM.Production
                 
             }
         }
+
+        public bool EscribirHeaderEnPlc(Int64 idMix, int mixNum)
+        {
+            OrderMainMixCargada header = new OrderMainMixCargada();
+            if (!header.RecuperarRegistro(idMix))
+                return false;
+
+            if (plc319 == null || !plc319.IsConnected)
+                return false;
+
+            
+
+            int offMix;
+            int offCode;
+            int offItem;
+            int offName;
+            int offBatch;
+            int offCurrent;
+            int offLote;
+
+            if (mixNum == 1)
+            {
+                offMix = 0;
+                offCode = 4;
+                offItem = 22;
+                offName = 34;
+                offBatch = 66;
+                offCurrent = 68;
+                offLote = 70;
+                
+            }
+            else if (mixNum == 2)
+            {
+                offMix = 74;
+                offCode = 78;
+                offItem = 96;
+                offName = 108;
+                offBatch = 140;
+                offCurrent = 142;
+                offLote = 144;
+                
+            }
+            else
+                return false;
+
+            int db = 864;
+
+            //plc319.Write(DataType.DataBlock, db, offMix, header.Id);
+            plc319.Write(DataType.DataBlock, db, offMix, Convert.ToInt32( idMix));
+            EscribirStringS7(plc319, db, offCode, 10, header.Code);
+            EscribirStringS7(plc319, db, offItem, 10, header.CodeSap);
+            EscribirStringS7(plc319, db, offName, 30, header.ShortName);
+            plc319.Write(DataType.DataBlock, db, offBatch, (short)header.CurrentBatch);
+            plc319.Write(DataType.DataBlock, db, offCurrent, (short)header.BatchMp);
+            plc319.Write(DataType.DataBlock, db, offLote, Convert.ToInt32(header.FpLotNumber));
+            return true;
+        }
+
+
+        static void EscribirStringS7(Plc plc, int db, int offset, int maxLen, string texto)
+        {
+            if (texto == null)
+                texto = "";
+            if (texto.Length > maxLen)
+                texto = texto.Substring(0, maxLen);
+
+            byte[] buffer = new byte[maxLen + 2];
+            buffer[0] = (byte)maxLen;
+            buffer[1] = (byte)texto.Length;
+
+            int i;
+            for (i = 0; i < texto.Length; i++)
+                buffer[i + 2] = (byte)texto[i];
+
+            plc.WriteBytes(DataType.DataBlock, db, offset, buffer);
+        }
+
+
+
+        public bool EnviarOrdenAlPlc(Int64 orderId, int id_mix)
+        {
+            bool result = false;
+            plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+
+            if (!plc319.IsConnected)
+                plc319.Open();
+
+            if (plc319 == null || !plc319.IsConnected)
+                throw new InvalidOperationException("El PLC no está conectado.");
+
+            DataOperations dp = new DataOperations();
+            SqlConnection cn = new SqlConnection(dp.ConnectionStringAPMS);
+            SqlCommand cmd = new SqlCommand("dbo.[sp_get_estructura_mix_for_plc]", cn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@order_id", orderId);
+            cmd.Parameters.AddWithValue("@mix_num", id_mix);
+
+            System.Collections.Generic.List<BinKg> filas = new System.Collections.Generic.List<BinKg>();
+            try
+            {
+                cn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                int iDb = reader.GetOrdinal("db");
+                int iKg = reader.GetOrdinal("kg_batch");
+                int iMix = reader.GetOrdinal("mix_num");
+                int iBin = reader.GetOrdinal("bin_id");
+                int iCode = reader.GetOrdinal("bin_code");
+
+                while (reader.Read())
+                {
+                    if (reader.IsDBNull(iDb) || reader.IsDBNull(iKg))
+                        continue;
+
+                    BinKg fila = new BinKg();
+                    fila.Direccion = reader.GetString(iDb);
+                    fila.Kg = reader.GetDecimal(iKg);
+                    fila.MixNum = reader.GetInt32(iMix);
+                    fila.BinId = reader.IsDBNull(iBin) ? (int?)null : reader.GetInt32(iBin);
+                    fila.BinCode = reader.IsDBNull(iCode) ? null : reader.GetString(iCode);
+                    filas.Add(fila);
+                }
+
+                reader.Close();
+                cmd.Dispose();
+
+                SqlCommand ins = new SqlCommand(
+                    "INSERT INTO dbo.OP_PLC_Set_Point_Mezclados (order_id, mix_num, bin_id, bin_code, db, kg_batch) " +
+                    "VALUES (@order_id, @mix_num, @bin_id, @bin_code, @db, @kg_batch)", cn);
+                ins.Parameters.Add("@order_id", System.Data.SqlDbType.Int);
+                ins.Parameters.Add("@mix_num", System.Data.SqlDbType.Int);
+                ins.Parameters.Add("@bin_id", System.Data.SqlDbType.Int);
+                ins.Parameters.Add("@bin_code", System.Data.SqlDbType.VarChar, 20);
+                ins.Parameters.Add("@db", System.Data.SqlDbType.NVarChar, 20);
+                ins.Parameters.Add("@kg_batch", System.Data.SqlDbType.Decimal);
+
+                int i;
+                for (i = 0; i < filas.Count; i++)
+                {
+                    BinKg fila = filas[i];
+                    int db;
+                    int offset;
+                    ParseDbD(fila.Direccion, out db, out offset);
+                    //plc319.Write(DataType.DataBlock, db, offset, (float)fila.Kg);
+
+                    byte[] datos = BitConverter.GetBytes((float)fila.Kg);
+                    Array.Reverse(datos);
+                    plc319.WriteBytes(DataType.DataBlock, db, offset, datos);
+
+                    //Solo para validar que se escribio el valor en la db en la variable "valor"
+                    byte[] leido = plc319.ReadBytes(DataType.DataBlock, db, offset, 4);
+                    Array.Reverse(leido);
+                    float valor = BitConverter.ToSingle(leido, 0);
+
+                    ins.Parameters["@order_id"].Value = orderId;
+                    ins.Parameters["@mix_num"].Value = fila.MixNum;
+                    ins.Parameters["@bin_id"].Value = fila.BinId.HasValue ? (object)fila.BinId.Value : DBNull.Value;
+                    ins.Parameters["@bin_code"].Value = fila.BinCode == null ? (object)DBNull.Value : fila.BinCode;
+                    ins.Parameters["@db"].Value = fila.Direccion;
+                    ins.Parameters["@kg_batch"].Value = fila.Kg;
+                    ins.ExecuteNonQuery();
+                    result = true;
+                }
+
+                ins.Dispose();
+                cn.Close();
+                cn.Dispose();
+            }
+            catch (Exception ex)
+            {
+                CajaDialogo.Error(ex.Message);
+            }
+            return result;
+        }
+
+        class BinKg
+        {
+            public string Direccion;
+            public decimal Kg;
+            public int MixNum;
+            public int? BinId;
+            public string BinCode;
+        }
+
+        // "DB403.DBD22" -> DB 403, byte 22
+        static void ParseDbD(string direccion, out int db, out int offset)
+        {
+            string[] partes = direccion.Split('.');
+            if (partes.Length != 2
+                || !partes[0].StartsWith("DB", StringComparison.OrdinalIgnoreCase)
+                || !partes[1].StartsWith("DBD", StringComparison.OrdinalIgnoreCase))
+                throw new FormatException("Dirección no válida: " + direccion);
+            db = int.Parse(partes[0].Substring(2));
+            offset = int.Parse(partes[1].Substring(3));
+        }
+
 
         private void EscribirLotePT(int lotePT)
         {
@@ -932,6 +1203,26 @@ namespace ARM.Production
             setStatus_OP_mix(idMix, 60);
             //set_active_mix_OP_mix(idMix, 0);    // active_mix= 0
 
+            OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
+            //Escribir el lote a los bines para el guardado PLC.
+            if (MainMix.RecuperarRegistro(idMix))
+            {
+                if (ResetHeaderEnPlc(idMix,MainMix.mix_num))
+                {
+                    //Reseteamos los set points de los mezclados 
+//                    OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
+                    if (MainMix.RecuperarRegistro(idMix))
+                    {
+                        SuspenderY_Reset_SetPoints(MainMix.order_id, MainMix.mix_num);
+                    }
+                    //Etiquetas de receta cargada, las apagamos
+                    plc319.Write("DB438.DBX169.1", false);
+                    plc319.Write("DB438.DBX169.0", false);
+                }
+            }
+
+            
+
             registrarEvento("[Suspendiendo] Mezclado suspendido correctamente.");
 
             #region Wait Window...
@@ -943,7 +1234,117 @@ namespace ARM.Production
             btn_Actualizar.PerformClick();
         }
 
-       
+        public bool ResetHeaderEnPlc(Int64 idMix, int mixNum)
+        {
+            if (plc319 == null || !plc319.IsConnected)
+                return false;
+
+            int offMix;
+            int offCode;
+            int offItem;
+            int offName;
+            int offBatch;
+            int offCurrent;
+            int offLote;
+
+            if (mixNum == 1)
+            {
+                offMix = 0;
+                offCode = 4;
+                offItem = 22;
+                offName = 34;
+                offBatch = 66;
+                offCurrent = 68;
+                offLote = 70;
+                plc319.Write("DB557.DBX0.0", false);
+            }
+            else if (mixNum == 2)
+            {
+                offMix = 74;
+                offCode = 78;
+                offItem = 96;
+                offName = 108;
+                offBatch = 140;
+                offCurrent = 142;
+                offLote = 144;
+                plc319.Write("DB557.DBX0.1", false);
+            }
+            else
+                return false;
+
+            int db = 864;
+
+            plc319.Write(DataType.DataBlock, db, offMix, 0);
+            EscribirStringS7(plc319, db, offCode, 10, "");
+            EscribirStringS7(plc319, db, offItem, 10, "");
+            EscribirStringS7(plc319, db, offName, 30, "");
+            plc319.Write(DataType.DataBlock, db, offCurrent, (short)0);
+            plc319.Write(DataType.DataBlock, db, offBatch, (short)0);
+            plc319.Write(DataType.DataBlock, db, offLote, 0);
+            return true;
+        }
+
+
+        public bool SuspenderY_Reset_SetPoints(Int64 orderId, int mixNum)
+        {
+            plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+
+            if (!plc319.IsConnected)
+                plc319.Open();
+
+            if (plc319 == null || !plc319.IsConnected)
+                return false;
+
+            DataOperations dp = new DataOperations();
+            SqlConnection cn = new SqlConnection(dp.ConnectionStringAPMS);
+            SqlCommand sel = new SqlCommand(
+                "SELECT [id], [db] FROM dbo.OP_PLC_Set_Point_Mezclados " +
+                "WHERE [order_id] = @order_id AND [mix_num] = @mix_num AND [reiniciado] = 0", cn);
+            sel.Parameters.AddWithValue("@order_id", orderId);
+            sel.Parameters.AddWithValue("@mix_num", mixNum);
+
+            try
+            {
+                cn.Open();
+                SqlDataReader reader = sel.ExecuteReader();
+                int iDb = reader.GetOrdinal("db");
+
+                while (reader.Read())
+                {
+                    if (reader.IsDBNull(iDb))
+                        continue;
+
+                    string direccion = reader.GetString(iDb);
+                    int db;
+                    int offset;
+                    ParseDbD(direccion, out db, out offset);
+                    plc319.Write(DataType.DataBlock, db, offset, (float)0f);
+                }
+
+                reader.Close();
+                sel.Dispose();
+
+                SqlCommand upd = new SqlCommand(
+                    "UPDATE dbo.OP_PLC_Set_Point_Mezclados SET [reiniciado] = 1, [fecha_reset] = getdate()  " +
+                    "WHERE [order_id] = @order_id AND [mix_num] = @mix_num AND [reiniciado] = 0", cn);
+                upd.Parameters.Add("@order_id", System.Data.SqlDbType.Int).Value = orderId;
+                upd.Parameters.Add("@mix_num", System.Data.SqlDbType.Int).Value = mixNum;
+                upd.ExecuteNonQuery();
+                upd.Dispose();
+
+                cn.Close();
+                cn.Dispose();
+                return true;
+            }
+            catch
+            {
+                if (cn.State != System.Data.ConnectionState.Closed)
+                    cn.Close();
+                cn.Dispose();
+                return false;
+            }
+        }
+
 
         private void btn_Finalizar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
