@@ -269,7 +269,11 @@ namespace ARM.Production
 
                 if (mix_num == 1)
                 {
-                    plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+                    if (plc319 == null)
+                    {
+                        plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+                    }
+                    //plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
 
                     //if (plc319.IsConnected)
                     //{
@@ -407,7 +411,7 @@ namespace ARM.Production
                 //Gestion de micros mediante recetario con plc
                 try
                 {
-                    plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+                    //plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
 
                     if (plc319.IsAvailable)
                     {
@@ -791,9 +795,12 @@ namespace ARM.Production
                 SplashScreenManager.CloseForm();
                 #endregion
 
+                if (plc319 == null)
+                {
+                    plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+                }
 
                 set_active_mix_OP_mix(idMix, 70);    // active_mix= 1
-
 
                 //Escribir los set point
                 OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
@@ -888,7 +895,10 @@ namespace ARM.Production
             if (plc319 == null || !plc319.IsConnected)
                 return false;
 
-            
+            if (!plc319.IsConnected)
+                plc319.Open();
+            else
+                return false;
 
             int offMix;
             int offCode;
@@ -907,7 +917,7 @@ namespace ARM.Production
                 offBatch = 66;
                 offCurrent = 68;
                 offLote = 70;
-                
+
             }
             else if (mixNum == 2)
             {
@@ -918,7 +928,7 @@ namespace ARM.Production
                 offBatch = 140;
                 offCurrent = 142;
                 offLote = 144;
-                
+
             }
             else
                 return false;
@@ -926,7 +936,7 @@ namespace ARM.Production
             int db = 864;
 
             //plc319.Write(DataType.DataBlock, db, offMix, header.Id);
-            plc319.Write(DataType.DataBlock, db, offMix, Convert.ToInt32( idMix));
+            plc319.Write(DataType.DataBlock, db, offMix, Convert.ToInt32(idMix));
             EscribirStringS7(plc319, db, offCode, 10, header.Code);
             EscribirStringS7(plc319, db, offItem, 10, header.CodeSap);
             EscribirStringS7(plc319, db, offName, 30, header.ShortName);
@@ -960,7 +970,7 @@ namespace ARM.Production
         public bool EnviarOrdenAlPlc(Int64 orderId, int id_mix)
         {
             bool result = false;
-            plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+            //plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
 
             if (!plc319.IsConnected)
                 plc319.Open();
@@ -1078,7 +1088,7 @@ namespace ARM.Production
         {
             try
             {
-                plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+                //plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
 
                 if (!plc319.IsConnected)
                     plc319.Open();
@@ -1200,6 +1210,12 @@ namespace ARM.Production
             DialogResult resultado = MessageBox.Show("¿Esta realmente seguro?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (resultado != System.Windows.Forms.DialogResult.Yes) return;
 
+
+            if (plc319 == null)
+            {
+                plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+            }
+
             setStatus_OP_mix(idMix, 60);
             //set_active_mix_OP_mix(idMix, 0);    // active_mix= 0
 
@@ -1215,9 +1231,19 @@ namespace ARM.Production
                     {
                         SuspenderY_Reset_SetPoints(MainMix.order_id, MainMix.mix_num);
                     }
-                    //Etiquetas de receta cargada, las apagamos
-                    plc319.Write("DB438.DBX169.1", false);
-                    plc319.Write("DB438.DBX169.0", false);
+
+                    //Etiquetas de receta cargada, las apagamos 
+                    if (MainMix.mix_num == 1)
+                    {
+                        plc319.Write("DB438.DBX169.0", false);
+                    }
+
+                    if (MainMix.mix_num == 2)
+                    {
+                        plc319.Write("DB438.DBX169.1", false);
+                    }
+
+                    
                 }
             }
 
@@ -1287,7 +1313,7 @@ namespace ARM.Production
 
         public bool SuspenderY_Reset_SetPoints(Int64 orderId, int mixNum)
         {
-            plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
+            //plc319 = new Plc(plc319_CPUType, plc319_IPAddress, plc319_Rack, plc319_Slot);
 
             if (!plc319.IsConnected)
                 plc319.Open();
