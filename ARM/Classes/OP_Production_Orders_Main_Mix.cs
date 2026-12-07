@@ -301,7 +301,7 @@ namespace ARM.Classes
         }
         #endregion
 
-        public bool RecuperarRegistro(int id_mix)
+        public bool RecuperarRegistro(Int64 id_mix)
         {
             Recuperado = false;
 

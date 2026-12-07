@@ -29,14 +29,14 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            DevExpress.XtraGrid.GridFormatRule gridFormatRule1 = new DevExpress.XtraGrid.GridFormatRule();
-            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue1 = new DevExpress.XtraEditors.FormatConditionRuleValue();
-            DevExpress.XtraGrid.GridFormatRule gridFormatRule2 = new DevExpress.XtraGrid.GridFormatRule();
-            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue2 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             DevExpress.XtraGrid.GridFormatRule gridFormatRule3 = new DevExpress.XtraGrid.GridFormatRule();
             DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue3 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             DevExpress.XtraGrid.GridFormatRule gridFormatRule4 = new DevExpress.XtraGrid.GridFormatRule();
             DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue4 = new DevExpress.XtraEditors.FormatConditionRuleValue();
+            DevExpress.XtraGrid.GridFormatRule gridFormatRule9 = new DevExpress.XtraGrid.GridFormatRule();
+            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue9 = new DevExpress.XtraEditors.FormatConditionRuleValue();
+            DevExpress.XtraGrid.GridFormatRule gridFormatRule10 = new DevExpress.XtraGrid.GridFormatRule();
+            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue10 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OP_Production_Orders_Planner));
             DevExpress.XtraGrid.GridFormatRule gridFormatRule5 = new DevExpress.XtraGrid.GridFormatRule();
             DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue5 = new DevExpress.XtraEditors.FormatConditionRuleValue();
@@ -146,6 +146,7 @@
             this.col_coment_hora = new DevExpress.XtraGrid.Columns.GridColumn();
             this.col_coment_nota = new DevExpress.XtraGrid.Columns.GridColumn();
             this.timerValidacionStock = new System.Windows.Forms.Timer(this.components);
+            this.tResetOrdenFinalizada = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.grd_Orders)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dsARM1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.grdv_Orders)).BeginInit();
@@ -250,58 +251,58 @@
             this.col_batch_mp,
             this.col_batch_programados,
             this.colapagar_alarma_micros});
-            gridFormatRule1.ApplyToRow = true;
-            gridFormatRule1.Name = "Activas";
-            formatConditionRuleValue1.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            formatConditionRuleValue1.Appearance.BackColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            formatConditionRuleValue1.Appearance.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            formatConditionRuleValue1.Appearance.ForeColor = System.Drawing.Color.DarkGreen;
-            formatConditionRuleValue1.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
-            formatConditionRuleValue1.Appearance.Options.UseBackColor = true;
-            formatConditionRuleValue1.Appearance.Options.UseFont = true;
-            formatConditionRuleValue1.Appearance.Options.UseForeColor = true;
-            formatConditionRuleValue1.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
-            formatConditionRuleValue1.Expression = "[mix_status] = 70";
-            gridFormatRule1.Rule = formatConditionRuleValue1;
-            gridFormatRule2.ApplyToRow = true;
-            gridFormatRule2.Name = "Ensacado";
-            formatConditionRuleValue2.Appearance.BackColor = System.Drawing.Color.NavajoWhite;
-            formatConditionRuleValue2.Appearance.BackColor2 = System.Drawing.Color.PapayaWhip;
-            formatConditionRuleValue2.Appearance.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            formatConditionRuleValue2.Appearance.FontStyleDelta = System.Drawing.FontStyle.Bold;
-            formatConditionRuleValue2.Appearance.ForeColor = System.Drawing.Color.OrangeRed;
-            formatConditionRuleValue2.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
-            formatConditionRuleValue2.Appearance.Options.UseBackColor = true;
-            formatConditionRuleValue2.Appearance.Options.UseFont = true;
-            formatConditionRuleValue2.Appearance.Options.UseForeColor = true;
-            formatConditionRuleValue2.Expression = "[mix_status] = 80";
-            gridFormatRule2.Rule = formatConditionRuleValue2;
             gridFormatRule3.ApplyToRow = true;
-            gridFormatRule3.Name = "Format0";
-            formatConditionRuleValue3.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
-            formatConditionRuleValue3.Appearance.BackColor2 = System.Drawing.Color.PowderBlue;
-            formatConditionRuleValue3.Appearance.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold);
-            formatConditionRuleValue3.Appearance.ForeColor = System.Drawing.Color.SteelBlue;
+            gridFormatRule3.Name = "Activas";
+            formatConditionRuleValue3.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            formatConditionRuleValue3.Appearance.BackColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            formatConditionRuleValue3.Appearance.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
+            formatConditionRuleValue3.Appearance.ForeColor = System.Drawing.Color.DarkGreen;
             formatConditionRuleValue3.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
             formatConditionRuleValue3.Appearance.Options.UseBackColor = true;
             formatConditionRuleValue3.Appearance.Options.UseFont = true;
             formatConditionRuleValue3.Appearance.Options.UseForeColor = true;
-            formatConditionRuleValue3.Expression = "[mix_status] = 60";
+            formatConditionRuleValue3.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
+            formatConditionRuleValue3.Expression = "[mix_status] = 70";
             gridFormatRule3.Rule = formatConditionRuleValue3;
-            gridFormatRule4.Column = this.col_batch_restantes;
-            gridFormatRule4.ColumnApplyTo = this.col_batch_restantes;
-            gridFormatRule4.Name = "Batch_Restantes";
-            formatConditionRuleValue4.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
-            formatConditionRuleValue4.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            gridFormatRule4.ApplyToRow = true;
+            gridFormatRule4.Name = "Ensacado";
+            formatConditionRuleValue4.Appearance.BackColor = System.Drawing.Color.NavajoWhite;
+            formatConditionRuleValue4.Appearance.BackColor2 = System.Drawing.Color.PapayaWhip;
+            formatConditionRuleValue4.Appearance.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
+            formatConditionRuleValue4.Appearance.FontStyleDelta = System.Drawing.FontStyle.Bold;
+            formatConditionRuleValue4.Appearance.ForeColor = System.Drawing.Color.OrangeRed;
+            formatConditionRuleValue4.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+            formatConditionRuleValue4.Appearance.Options.UseBackColor = true;
             formatConditionRuleValue4.Appearance.Options.UseFont = true;
             formatConditionRuleValue4.Appearance.Options.UseForeColor = true;
-            formatConditionRuleValue4.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
-            formatConditionRuleValue4.Expression = "[batch_restantes] > 0";
+            formatConditionRuleValue4.Expression = "[mix_status] = 80";
             gridFormatRule4.Rule = formatConditionRuleValue4;
-            this.grdv_Orders.FormatRules.Add(gridFormatRule1);
-            this.grdv_Orders.FormatRules.Add(gridFormatRule2);
+            gridFormatRule9.ApplyToRow = true;
+            gridFormatRule9.Name = "Format0";
+            formatConditionRuleValue9.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
+            formatConditionRuleValue9.Appearance.BackColor2 = System.Drawing.Color.PowderBlue;
+            formatConditionRuleValue9.Appearance.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold);
+            formatConditionRuleValue9.Appearance.ForeColor = System.Drawing.Color.SteelBlue;
+            formatConditionRuleValue9.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+            formatConditionRuleValue9.Appearance.Options.UseBackColor = true;
+            formatConditionRuleValue9.Appearance.Options.UseFont = true;
+            formatConditionRuleValue9.Appearance.Options.UseForeColor = true;
+            formatConditionRuleValue9.Expression = "[mix_status] = 60";
+            gridFormatRule9.Rule = formatConditionRuleValue9;
+            gridFormatRule10.Column = this.col_batch_restantes;
+            gridFormatRule10.ColumnApplyTo = this.col_batch_restantes;
+            gridFormatRule10.Name = "Batch_Restantes";
+            formatConditionRuleValue10.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            formatConditionRuleValue10.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            formatConditionRuleValue10.Appearance.Options.UseFont = true;
+            formatConditionRuleValue10.Appearance.Options.UseForeColor = true;
+            formatConditionRuleValue10.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
+            formatConditionRuleValue10.Expression = "[batch_restantes] > 0";
+            gridFormatRule10.Rule = formatConditionRuleValue10;
             this.grdv_Orders.FormatRules.Add(gridFormatRule3);
             this.grdv_Orders.FormatRules.Add(gridFormatRule4);
+            this.grdv_Orders.FormatRules.Add(gridFormatRule9);
+            this.grdv_Orders.FormatRules.Add(gridFormatRule10);
             this.grdv_Orders.GridControl = this.grd_Orders;
             this.grdv_Orders.GroupCount = 1;
             this.grdv_Orders.LevelIndent = 0;
@@ -1456,6 +1457,12 @@
             this.timerValidacionStock.Interval = 70000;
             this.timerValidacionStock.Tick += new System.EventHandler(this.timerValidacionStock_Tick);
             // 
+            // tResetOrdenFinalizada
+            // 
+            this.tResetOrdenFinalizada.Enabled = true;
+            this.tResetOrdenFinalizada.Interval = 16000;
+            this.tResetOrdenFinalizada.Tick += new System.EventHandler(this.tResetOrdenFinalizada_Tick);
+            // 
             // OP_Production_Orders_Planner
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1607,5 +1614,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn col_kg_entregados_req;
         private DevExpress.XtraGrid.Columns.GridColumn col_inv_bg018;
         private DevExpress.XtraGrid.Columns.GridColumn col_cantidad_consumida;
+        private System.Windows.Forms.Timer tResetOrdenFinalizada;
     }
 }

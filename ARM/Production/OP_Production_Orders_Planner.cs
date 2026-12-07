@@ -1227,10 +1227,10 @@ namespace ARM.Production
                 {
                     //Reseteamos los set points de los mezclados 
 //                    OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
-                    if (MainMix.RecuperarRegistro(idMix))
-                    {
+                    //if (MainMix.RecuperarRegistro(idMix))
+                    //{
                         SuspenderY_Reset_SetPoints(MainMix.order_id, MainMix.mix_num);
-                    }
+                    //}
 
                     //Etiquetas de receta cargada, las apagamos 
                     if (MainMix.mix_num == 1)
@@ -1324,8 +1324,11 @@ namespace ARM.Production
             DataOperations dp = new DataOperations();
             SqlConnection cn = new SqlConnection(dp.ConnectionStringAPMS);
             SqlCommand sel = new SqlCommand(
-                "SELECT [id], [db] FROM dbo.OP_PLC_Set_Point_Mezclados " +
-                "WHERE [order_id] = @order_id AND [mix_num] = @mix_num AND [reiniciado] = 0", cn);
+                "SELECT [id], [db] " +
+                "FROM dbo.OP_PLC_Set_Point_Mezclados " +
+                "WHERE [order_id] = @order_id " +
+                "AND [mix_num] = @mix_num " +
+                "AND [reiniciado] = 0", cn);
             sel.Parameters.AddWithValue("@order_id", orderId);
             sel.Parameters.AddWithValue("@mix_num", mixNum);
 
@@ -2196,6 +2199,64 @@ namespace ARM.Production
 
 
                     break;
+            }
+        }
+
+        private void tResetOrdenFinalizada_Tick(object sender, EventArgs e)
+        {
+            //Vamos a ver si hay alguna orden que finalizó sus batchs.
+            //Para aplicar un reset en los set points.
+            try
+            {
+                DataOperations dp = new DataOperations();
+                SqlConnection con = new SqlConnection(dp.ConnectionStringAPMS);
+                con.Open();
+                SqlCommand cmd = new SqlCommand("[dbo].[sp_get_cant_ordenes_finalizadas_consola]", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                //cmd.Parameters.AddWithValue("@cant_batch", batch_new);
+                int cant_ordenes = Convert.ToInt32(cmd.ExecuteScalar());
+                
+
+                if( cant_ordenes > 0 ) 
+                {
+                    //Vamos a sacar la orden pendiente de resetear
+                    cmd = new SqlCommand("[dbo].[sp_get_last_orden_finalizada_consola]", con);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    Int64 _MainMix_id = Convert.ToInt64(cmd.ExecuteScalar());
+
+                    OP_Production_Orders_Main_Mix MainMix = new OP_Production_Orders_Main_Mix();
+                    //Escribir el reset a los bines para el guardado PLC.
+                    if (MainMix.RecuperarRegistro(_MainMix_id))
+                    {
+                        if (ResetHeaderEnPlc(_MainMix_id, MainMix.mix_num))
+                        {
+                            //Reseteamos los set points de los bines del mezclado
+                            SuspenderY_Reset_SetPoints(MainMix.order_id, MainMix.mix_num);
+                            
+                            //Etiquetas de receta cargada, las apagamos 
+                            if (MainMix.mix_num == 1)
+                            {
+                                plc319.Write("DB438.DBX169.0", false);
+                            }
+
+                            if (MainMix.mix_num == 2)
+                            {
+                                plc319.Write("DB438.DBX169.1", false);
+                            }
+
+                            //Cerramos el registro en MSSQL
+                            cmd = new SqlCommand("[dbo].[sp_set_cerrada_orden_finalizada_consola]", con);
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.AddWithValue("@id_main_mix", _MainMix_id);
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+                }
+                con.Close();
+            }
+            catch (Exception ec)
+            {
+                MessageBox.Show(ec.Message);
             }
         }
     }
