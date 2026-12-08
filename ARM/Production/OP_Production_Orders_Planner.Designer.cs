@@ -33,15 +33,15 @@
             DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue1 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             DevExpress.XtraGrid.GridFormatRule gridFormatRule2 = new DevExpress.XtraGrid.GridFormatRule();
             DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue2 = new DevExpress.XtraEditors.FormatConditionRuleValue();
+            DevExpress.XtraGrid.GridFormatRule gridFormatRule9 = new DevExpress.XtraGrid.GridFormatRule();
+            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue9 = new DevExpress.XtraEditors.FormatConditionRuleValue();
+            DevExpress.XtraGrid.GridFormatRule gridFormatRule10 = new DevExpress.XtraGrid.GridFormatRule();
+            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue10 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             DevExpress.XtraGrid.GridFormatRule gridFormatRule3 = new DevExpress.XtraGrid.GridFormatRule();
             DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue3 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             DevExpress.XtraGrid.GridFormatRule gridFormatRule4 = new DevExpress.XtraGrid.GridFormatRule();
             DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue4 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OP_Production_Orders_Planner));
-            DevExpress.XtraGrid.GridFormatRule gridFormatRule5 = new DevExpress.XtraGrid.GridFormatRule();
-            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue5 = new DevExpress.XtraEditors.FormatConditionRuleValue();
-            DevExpress.XtraGrid.GridFormatRule gridFormatRule6 = new DevExpress.XtraGrid.GridFormatRule();
-            DevExpress.XtraEditors.FormatConditionRuleValue formatConditionRuleValue6 = new DevExpress.XtraEditors.FormatConditionRuleValue();
             this.col_batch_restantes = new DevExpress.XtraGrid.Columns.GridColumn();
             this.grd_Orders = new DevExpress.XtraGrid.GridControl();
             this.dsARM1 = new ARM.Production.dsARM();
@@ -70,7 +70,6 @@
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.barStaticItem1 = new DevExpress.XtraBars.BarStaticItem();
             this.barHeaderItem1 = new DevExpress.XtraBars.BarHeaderItem();
-            this.cmdResetAlertasAPMS = new DevExpress.XtraBars.BarButtonItem();
             this.btn_exit = new DevExpress.XtraBars.BarButtonItem();
             this.btngrp_Reports = new DevExpress.XtraBars.BarSubItem();
             this.btn_IntakeReport = new DevExpress.XtraBars.BarButtonItem();
@@ -105,6 +104,7 @@
             this.btn_espospelet = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem2 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem5 = new DevExpress.XtraBars.BarButtonItem();
+            this.cmdResetAlertasAPMS = new DevExpress.XtraBars.BarButtonItem();
             this.grp_Orders = new DevExpress.XtraEditors.GroupControl();
             this.grp_Structure = new DevExpress.XtraEditors.GroupControl();
             this.grd_Structure = new DevExpress.XtraGrid.GridControl();
@@ -281,32 +281,32 @@
             formatConditionRuleValue2.Appearance.Options.UseForeColor = true;
             formatConditionRuleValue2.Expression = "[mix_status] = 80";
             gridFormatRule2.Rule = formatConditionRuleValue2;
-            gridFormatRule3.ApplyToRow = true;
-            gridFormatRule3.Name = "Format0";
-            formatConditionRuleValue3.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
-            formatConditionRuleValue3.Appearance.BackColor2 = System.Drawing.Color.PowderBlue;
-            formatConditionRuleValue3.Appearance.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold);
-            formatConditionRuleValue3.Appearance.ForeColor = System.Drawing.Color.SteelBlue;
-            formatConditionRuleValue3.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
-            formatConditionRuleValue3.Appearance.Options.UseBackColor = true;
-            formatConditionRuleValue3.Appearance.Options.UseFont = true;
-            formatConditionRuleValue3.Appearance.Options.UseForeColor = true;
-            formatConditionRuleValue3.Expression = "[mix_status] = 60";
-            gridFormatRule3.Rule = formatConditionRuleValue3;
-            gridFormatRule4.Column = this.col_batch_restantes;
-            gridFormatRule4.ColumnApplyTo = this.col_batch_restantes;
-            gridFormatRule4.Name = "Batch_Restantes";
-            formatConditionRuleValue4.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
-            formatConditionRuleValue4.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            formatConditionRuleValue4.Appearance.Options.UseFont = true;
-            formatConditionRuleValue4.Appearance.Options.UseForeColor = true;
-            formatConditionRuleValue4.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
-            formatConditionRuleValue4.Expression = "[batch_restantes] > 0";
-            gridFormatRule4.Rule = formatConditionRuleValue4;
+            gridFormatRule9.ApplyToRow = true;
+            gridFormatRule9.Name = "Format0";
+            formatConditionRuleValue9.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
+            formatConditionRuleValue9.Appearance.BackColor2 = System.Drawing.Color.PowderBlue;
+            formatConditionRuleValue9.Appearance.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold);
+            formatConditionRuleValue9.Appearance.ForeColor = System.Drawing.Color.SteelBlue;
+            formatConditionRuleValue9.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+            formatConditionRuleValue9.Appearance.Options.UseBackColor = true;
+            formatConditionRuleValue9.Appearance.Options.UseFont = true;
+            formatConditionRuleValue9.Appearance.Options.UseForeColor = true;
+            formatConditionRuleValue9.Expression = "[mix_status] = 60";
+            gridFormatRule9.Rule = formatConditionRuleValue9;
+            gridFormatRule10.Column = this.col_batch_restantes;
+            gridFormatRule10.ColumnApplyTo = this.col_batch_restantes;
+            gridFormatRule10.Name = "Batch_Restantes";
+            formatConditionRuleValue10.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            formatConditionRuleValue10.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            formatConditionRuleValue10.Appearance.Options.UseFont = true;
+            formatConditionRuleValue10.Appearance.Options.UseForeColor = true;
+            formatConditionRuleValue10.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
+            formatConditionRuleValue10.Expression = "[batch_restantes] > 0";
+            gridFormatRule10.Rule = formatConditionRuleValue10;
             this.grdv_Orders.FormatRules.Add(gridFormatRule1);
             this.grdv_Orders.FormatRules.Add(gridFormatRule2);
-            this.grdv_Orders.FormatRules.Add(gridFormatRule3);
-            this.grdv_Orders.FormatRules.Add(gridFormatRule4);
+            this.grdv_Orders.FormatRules.Add(gridFormatRule9);
+            this.grdv_Orders.FormatRules.Add(gridFormatRule10);
             this.grdv_Orders.GridControl = this.grd_Orders;
             this.grdv_Orders.GroupCount = 1;
             this.grdv_Orders.LevelIndent = 0;
@@ -599,16 +599,6 @@
             this.barHeaderItem1.Name = "barHeaderItem1";
             this.barHeaderItem1.ShowItemShortcut = DevExpress.Utils.DefaultBoolean.False;
             // 
-            // cmdResetAlertasAPMS
-            // 
-            this.cmdResetAlertasAPMS.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
-            this.cmdResetAlertasAPMS.Caption = "Reset Alertas APMS";
-            this.cmdResetAlertasAPMS.Id = 29;
-            this.cmdResetAlertasAPMS.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("cmdResetAlertasAPMS.ImageOptions.Image")));
-            this.cmdResetAlertasAPMS.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("cmdResetAlertasAPMS.ImageOptions.LargeImage")));
-            this.cmdResetAlertasAPMS.Name = "cmdResetAlertasAPMS";
-            this.cmdResetAlertasAPMS.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            // 
             // btn_exit
             // 
             this.btn_exit.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
@@ -851,6 +841,7 @@
             this.btn_FinishOrder.Id = 11;
             this.btn_FinishOrder.ImageOptions.ImageUri.Uri = "Cancel";
             this.btn_FinishOrder.Name = "btn_FinishOrder";
+            this.btn_FinishOrder.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             this.btn_FinishOrder.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btn_FinishOrder_ItemClick);
             // 
             // btn_Stock
@@ -923,6 +914,16 @@
             this.barButtonItem5.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barButtonItem5.ImageOptions.LargeImage")));
             this.barButtonItem5.Name = "barButtonItem5";
             this.barButtonItem5.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem5_ItemClick);
+            // 
+            // cmdResetAlertasAPMS
+            // 
+            this.cmdResetAlertasAPMS.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
+            this.cmdResetAlertasAPMS.Caption = "Reset Alertas APMS";
+            this.cmdResetAlertasAPMS.Id = 29;
+            this.cmdResetAlertasAPMS.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("cmdResetAlertasAPMS.ImageOptions.Image")));
+            this.cmdResetAlertasAPMS.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("cmdResetAlertasAPMS.ImageOptions.LargeImage")));
+            this.cmdResetAlertasAPMS.Name = "cmdResetAlertasAPMS";
+            this.cmdResetAlertasAPMS.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             // 
             // grp_Orders
             // 
@@ -1013,30 +1014,30 @@
             this.col_kg_entregados_req,
             this.col_inv_bg018,
             this.col_cantidad_consumida});
-            gridFormatRule5.ApplyToRow = true;
-            gridFormatRule5.Name = "SinBinAsignado";
-            formatConditionRuleValue5.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
-            formatConditionRuleValue5.Appearance.BackColor2 = System.Drawing.Color.Black;
-            formatConditionRuleValue5.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
-            formatConditionRuleValue5.Appearance.ForeColor = System.Drawing.Color.DarkRed;
-            formatConditionRuleValue5.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
-            formatConditionRuleValue5.Appearance.Options.UseBackColor = true;
-            formatConditionRuleValue5.Appearance.Options.UseFont = true;
-            formatConditionRuleValue5.Appearance.Options.UseForeColor = true;
-            formatConditionRuleValue5.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
-            formatConditionRuleValue5.Expression = "[bin_id] = 0 And [bin_longname] <> \'(Manual)\'";
-            gridFormatRule5.Rule = formatConditionRuleValue5;
-            gridFormatRule6.ApplyToRow = true;
-            gridFormatRule6.Name = "Manual";
-            formatConditionRuleValue6.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
-            formatConditionRuleValue6.Appearance.BackColor2 = System.Drawing.Color.Black;
-            formatConditionRuleValue6.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
-            formatConditionRuleValue6.Appearance.Options.UseBackColor = true;
-            formatConditionRuleValue6.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
-            formatConditionRuleValue6.Expression = "[bin_longname] = \'(Manual)\'";
-            gridFormatRule6.Rule = formatConditionRuleValue6;
-            this.grdv_Structure.FormatRules.Add(gridFormatRule5);
-            this.grdv_Structure.FormatRules.Add(gridFormatRule6);
+            gridFormatRule3.ApplyToRow = true;
+            gridFormatRule3.Name = "SinBinAsignado";
+            formatConditionRuleValue3.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
+            formatConditionRuleValue3.Appearance.BackColor2 = System.Drawing.Color.Black;
+            formatConditionRuleValue3.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
+            formatConditionRuleValue3.Appearance.ForeColor = System.Drawing.Color.DarkRed;
+            formatConditionRuleValue3.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+            formatConditionRuleValue3.Appearance.Options.UseBackColor = true;
+            formatConditionRuleValue3.Appearance.Options.UseFont = true;
+            formatConditionRuleValue3.Appearance.Options.UseForeColor = true;
+            formatConditionRuleValue3.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
+            formatConditionRuleValue3.Expression = "[bin_id] = 0 And [bin_longname] <> \'(Manual)\'";
+            gridFormatRule3.Rule = formatConditionRuleValue3;
+            gridFormatRule4.ApplyToRow = true;
+            gridFormatRule4.Name = "Manual";
+            formatConditionRuleValue4.Appearance.BackColor = System.Drawing.Color.LightSkyBlue;
+            formatConditionRuleValue4.Appearance.BackColor2 = System.Drawing.Color.Black;
+            formatConditionRuleValue4.Appearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+            formatConditionRuleValue4.Appearance.Options.UseBackColor = true;
+            formatConditionRuleValue4.Condition = DevExpress.XtraEditors.FormatCondition.Expression;
+            formatConditionRuleValue4.Expression = "[bin_longname] = \'(Manual)\'";
+            gridFormatRule4.Rule = formatConditionRuleValue4;
+            this.grdv_Structure.FormatRules.Add(gridFormatRule3);
+            this.grdv_Structure.FormatRules.Add(gridFormatRule4);
             this.grdv_Structure.GridControl = this.grd_Structure;
             this.grdv_Structure.LevelIndent = 0;
             this.grdv_Structure.Name = "grdv_Structure";
@@ -1485,7 +1486,7 @@
             // cmdErroresAPMS
             // 
             this.cmdErroresAPMS.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cmdErroresAPMS.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("simpleButton1.ImageOptions.SvgImage")));
+            this.cmdErroresAPMS.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("cmdErroresAPMS.ImageOptions.SvgImage")));
             this.cmdErroresAPMS.Location = new System.Drawing.Point(741, 9);
             this.cmdErroresAPMS.Name = "cmdErroresAPMS";
             this.cmdErroresAPMS.Size = new System.Drawing.Size(140, 37);

@@ -417,8 +417,6 @@ namespace ARM.Production
                     {
                         if (!plc319.IsConnected)
                             plc319.Open();
-                        else
-                            return;
 
                         //Obtener en que mezclado estan las tolvas adicionales WL7 y WL8
                         bool wl7_wl8_al_primero = (bool)plc319.Read("db567.dbx0.2");
@@ -897,8 +895,6 @@ namespace ARM.Production
 
             if (!plc319.IsConnected)
                 plc319.Open();
-            else
-                return false;
 
             int offMix;
             int offCode;
