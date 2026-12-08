@@ -2253,11 +2253,19 @@ namespace ARM.Production
                     }
                 }
                 con.Close();
+                dxErrorProviderAPMS.ClearErrors();
             }
             catch (Exception ec)
             {
-                MessageBox.Show(ec.Message);
+                //MessageBox.Show(ec.Message);
+                dxErrorProviderAPMS.SetError(cmdErroresAPMS, ec.Message);
+
             }
+        }
+
+        private void cmdErroresAPMS_Click(object sender, EventArgs e)
+        {
+            dxErrorProviderAPMS.ClearErrors();
         }
     }
 }
